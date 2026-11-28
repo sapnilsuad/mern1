@@ -6,6 +6,10 @@ const connectDB = require("./config/db");
 
 const Student = require("./models/Student"); 
 
+const create = require("./crud/create");
+const read = require("./crud/read");
+
+
   
 
 // CRUD IMPORTS (added in Steps 6-9) 
@@ -70,10 +74,22 @@ app.get("/demo/reset", demo(async () => {
 
 // CREATE ROUTES (Step 6) 
 
+// --- CREATE routes: each one runs a function from crud/create.js ---
+app.get("/demo/create/save", demo(() => create.createWithSave()));
+app.get("/demo/create/shorthand", demo(() => create.createWithCreate()));
+app.get("/demo/create/many", demo(() => create.createMany()));
+app.get("/demo/create/invalid", demo(() => create.createInvalid()));
+
   
 
 // READ ROUTES (Step 7) 
 
+// --- READ routes: each one runs a function from crud/read.js ---
+app.get("/demo/read/all", demo(() => read.readAll()));
+app.get("/demo/read/passed", demo(() => read.readPassed()));
+app.get("/demo/read/top", demo(() => read.readTopStudents()));
+app.get("/demo/read/by-id/:id", demo((req) => read.readById(req.params.id)));
+app.get("/demo/read/by-email/:email", demo((req) => read.readByEmail(req.params.email)));
   
 
 // UPDATE ROUTES (Step 8) 
