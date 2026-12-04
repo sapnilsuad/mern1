@@ -8,6 +8,8 @@ const Student = require("./models/Student");
 
 const create = require("./crud/create");
 const read = require("./crud/read");
+const update = require("./crud/update"); 
+const remove = require("./crud/delete");
 
 
   
@@ -94,10 +96,19 @@ app.get("/demo/read/by-email/:email", demo((req) => read.readByEmail(req.params.
 
 // UPDATE ROUTES (Step 8) 
 
+app.get("/demo/update/without-new/:id", demo((req) => update.updateWithoutNew(req.params.id))); 
+
+app.get("/demo/update/with-new/:id", demo((req) => update.updateWithNew(req.params.id))); 
+
+app.get("/demo/update/by-email/:email", demo((req) => update.updateByEmail(req.params.email))); 
+
+app.get("/demo/update/many", demo(() => update.updateManyHighScorers())); 
   
 
 // DELETE ROUTES (Step 9) 
-
+app.get("/demo/delete/by-id/:id", demo((req) => remove.deleteById(req.params.id))); 
+app.get("/demo/delete/by-email/:email", demo((req) => remove.deleteByEmail(req.params.email))); 
+app.get("/demo/delete/inactive", demo(() => remove.deleteInactive())); 
   
 
 // 404 handler: must come AFTER all the routes above 
